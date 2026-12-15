@@ -42,3 +42,13 @@ Python · pandas · scikit-learn · TF-IDF · Jupyter Notebook
 ## 👩‍💻 Author
 
 **Andreia Medeiros Lima** — [GitHub](https://github.com/Deialima) · [LinkedIn](https://www.linkedin.com/in/andreia-m-lima)
+
+---
+
+## Reproducibility
+
+- **Environment:** Python 3.11+ with Jupyter Notebook.
+- **Install dependencies:** `pip install pandas numpy scikit-learn matplotlib jupyter`.
+- **Data access:** the prompt dataset (~6,270 prompts, pre-split into train 4,391 / validation 941 / test 942) was provided by TripleTen for the final project and is not redistributed in this repository. The notebook loads it from the `/datasets/` directory; obtain the files through TripleTen and place them there, or update the paths in the notebook's data-loading cells.
+- **Execution sequence:** open `Projeto_Final.ipynb` and run the cells top to bottom — load the partitions, remove leakage (internal duplicates and texts shared with validation/test), build word + character TF-IDF features with text-length attributes, compare baselines and models (Logistic Regression, Random Forest, Linear SVM) with `GridSearchCV` and 5-fold `StratifiedKFold`, evaluate on the held-out test set, and segment performance by data source (source-bias analysis).
+- **Expected headline results:** binary detection with Random Forest reaches test F1 0.961, recall 0.973, AUC-ROC 0.993, and false-positive rate 0.074; attack-type classification (5 classes) with Logistic Regression reaches F1-macro 0.814. Accuracy drops to ~44–63% on underrepresented data sources (source bias), so aggregate metrics overstate performance on unseen prompt styles.
